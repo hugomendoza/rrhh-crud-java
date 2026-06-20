@@ -47,6 +47,8 @@ crud-rrhh/
 
 ## Configuración de la base de datos
 
+### 1. Editar credenciales
+
 Editar credenciales en `src/conexion/ConexionBD.java`:
 
 ```java
@@ -55,7 +57,31 @@ private static final String USER = "root";
 private static final String PASSWORD = "root";
 ```
 
-Ejecutar los scripts SQL en `sentencias_sql/sentencias.sql` para crear las tablas.
+### 2. Ejecutar sentencias SQL
+
+Ejecutar los scripts SQL en orden para crear la base de datos y tablas:
+
+#### Opción A: Desde MySQL CLI
+
+```powershell
+# 1. Crear base de datos y tablas
+mysql -u root -p < sentencias_sql/sentencias.sql
+
+# 2. Insertar datos de prueba
+mysql -u root -p rrhh < sentencias_sql/generacion_de_datos.sql
+```
+
+#### Opción B: Desde cliente MySQL (MySQL Workbench, DBeaver, etc.)
+
+1. Abrir el cliente de MySQL
+2. Ejecutar el contenido de `sentencias_sql/sentencias.sql`
+   - Crea la base de datos `rrhh`
+   - Crea las 8 tablas del sistema (paises, ciudades, localizaciones, departamentos, cargos, empleados, historico, cambios_historico)
+3. Ejecutar el contenido de `sentencias_sql/generacion_de_datos.sql`
+   - Inserta datos de prueba en todas las tablas
+   - Estructura: 5 países → 5 ciudades → 5 localizaciones → 5 departamentos → 5 cargos → 4+ empleados
+
+**Nota:** Los scripts deben ejecutarse en el orden indicado debido a las relaciones de clave foránea.
 
 ## Compilar
 
